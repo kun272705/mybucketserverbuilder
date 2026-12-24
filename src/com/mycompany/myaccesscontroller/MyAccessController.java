@@ -25,7 +25,9 @@ public class MyAccessController {
 
     Path pubDir = Path.of(args[0]);
 
-    String inetAddr = args[1];
+    String[] inetAddr = args[1].split("\\s*,\\s*");
+    String inetAddr1 = inetAddr[0];
+    String inetAddr2 = inetAddr[1];
     int inetPort = Integer.parseInt(args[2]);
 
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
@@ -67,11 +69,13 @@ public class MyAccessController {
 
     try {
 
-      ChannelFuture channelFuture = serverBootstrap.bind(inetAddr, inetPort).sync();
+      ChannelFuture channelFuture1 = serverBootstrap.bind(inetAddr1, inetPort);
+      ChannelFuture channelFuture2 = serverBootstrap.bind(inetAddr2, inetPort);
 
       logger.info("Started the server");
 
-      channelFuture.channel().closeFuture().sync();
+      channelFuture1.channel().closeFuture().sync();
+      channelFuture2.channel().closeFuture().sync();
 
     } catch (Exception e) {
 
