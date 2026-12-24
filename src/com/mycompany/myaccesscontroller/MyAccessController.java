@@ -51,6 +51,8 @@ public class MyAccessController {
 
           eventLoopGroup.shutdownGracefully();
 
+          logger.info("Gracefully shutting down the server");
+
         }
 
       }
@@ -78,6 +80,8 @@ public class MyAccessController {
     }
 
     eventLoopGroup.shutdownGracefully();
+
+    logger.info("Gracefully shutting down the server");
 
   }
 
