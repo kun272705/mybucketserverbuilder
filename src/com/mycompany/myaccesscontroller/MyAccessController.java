@@ -23,12 +23,10 @@ public class MyAccessController {
 
     Logger logger = LoggerFactory.getLogger(MyAccessController.class);
 
-    Path pubDir = Path.of(args[0]);
-
-    String[] inetAddr = args[1].split("\\s*,\\s*");
+    String[] inetAddr = args[0].split("\\s*,\\s*");
     String inetAddr1 = inetAddr[0];
     String inetAddr2 = inetAddr[1];
-    int inetPort = Integer.parseInt(args[2]);
+    int inetPort = Integer.parseInt(args[1]);
 
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
 
