@@ -69,8 +69,8 @@ public class MyAccessController {
 
     try {
 
-      ChannelFuture channelFuture1 = serverBootstrap.bind(inetAddr1, inetPort);
-      ChannelFuture channelFuture2 = serverBootstrap.bind(inetAddr2, inetPort);
+      ChannelFuture channelFuture1 = serverBootstrap.bind(inetAddr1, inetPort).sync();
+      ChannelFuture channelFuture2 = serverBootstrap.bind(inetAddr2, inetPort).sync();
 
       logger.info("Started the server");
 
