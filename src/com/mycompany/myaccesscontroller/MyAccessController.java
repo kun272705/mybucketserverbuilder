@@ -23,9 +23,7 @@ public class MyAccessController {
 
     Logger logger = LoggerFactory.getLogger(MyAccessController.class);
 
-    String[] inetAddr = args[0].split("\\s*,\\s*");
-    String inetAddr1 = inetAddr[0];
-    String inetAddr2 = inetAddr[1];
+    String inetAddr = args[0];
     int inetPort = Integer.parseInt(args[1]);
 
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
@@ -67,13 +65,11 @@ public class MyAccessController {
 
     try {
 
-      ChannelFuture channelFuture1 = serverBootstrap.bind(inetAddr1, inetPort).sync();
-      ChannelFuture channelFuture2 = serverBootstrap.bind(inetAddr2, inetPort).sync();
+      ChannelFuture channelFuture = serverBootstrap.bind(inetAddr, inetPort).sync();
 
       logger.info("Started the server");
 
-      channelFuture1.channel().closeFuture().sync();
-      channelFuture2.channel().closeFuture().sync();
+      channelFuture.channel().closeFuture().sync();
 
     } catch (Exception e) {
 
