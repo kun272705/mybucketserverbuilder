@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.ChannelFuture;
+import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelPipeline;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.epoll.EpollIoHandler;
@@ -26,6 +27,8 @@ public class MyAccessController {
     String inetAddr = args[0];
     int inetPort = Integer.parseInt(args[1]);
 
+    PermissionChecker permissionChecker = new MyPermissionChecker();
+
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
 
       @Override
@@ -35,6 +38,7 @@ public class MyAccessController {
 
         ChannelPipeline channelPipeline = socketChannel.pipeline();
         channelPipeline.addLast("http2FrameCodec", http2FrameCodec);
+        channelPipeline.addLast("permissionChecker", permissionChecker);
 
       }
 
