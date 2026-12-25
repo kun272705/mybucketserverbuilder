@@ -1,4 +1,4 @@
-package com.mycompany.myaccesscontrolserver;
+package com.mycompany.mywebaccesscontrolserver;
 
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelHandler.Sharable;
@@ -7,7 +7,7 @@ import io.netty.handler.codec.http2.Http2FrameStream;
 import io.netty.handler.codec.http2.Http2Headers;
 
 @Sharable
-public class MyAccessController extends AccessController {
+public class MyWebAccessController extends WebAccessController {
 
   @Override
   public void channelRead(ChannelHandlerContext ctx, Object msg) {

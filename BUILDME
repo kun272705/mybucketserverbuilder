@@ -20,7 +20,7 @@ version=$(grep -e "<version>.*</version>" -m 1 -o pom.xml | sed -e "s/<version>/
 
 names=(
 	myerrorhandler
-	myaccesscontrolserver
+	mywebaccesscontrolserver
 )
 
 for name in ${names[@]}; do
