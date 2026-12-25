@@ -20,14 +20,7 @@ public class MyAccessController extends AccessController {
 
       Http2Headers headers = headersFrame.headers();
 
-      controlAccess(ctx, stream, headers);
-
     }
-
-  }
-
-  @Override
-  public void controlAccess(ChannelHandlerContext ctx, Http2FrameStream stream, Http2Headers headers) {
 
   }
 
