@@ -1,59 +1,13 @@
 package com.mycompany.myaccesscontrolserver;
 
-import java.net.URLDecoder;
-
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelHandler.Sharable;
-import io.netty.handler.codec.http2.Http2FrameStream;
-import io.netty.handler.codec.http2.Http2Headers;
-import io.netty.handler.codec.http2.Http2HeadersFrame;
-
-import com.mycompany.myerrorhandler.ErrorHandler;
-import com.mycompany.myerrorhandler.MyErrorHandler;
 
 @Sharable
 public class MyAccessController extends AccessController {
 
-  private ErrorHandler errorHandler = new MyErrorHandler();
-
   @Override
   public void channelRead(ChannelHandlerContext ctx, Object msg) {
-
-    if (msg instanceof Http2HeadersFrame) {
-
-      Http2HeadersFrame headersFrame = (Http2HeadersFrame) msg;
-
-      Http2FrameStream stream = headersFrame.stream();
-
-      Http2Headers headers = headersFrame.headers();
-
-      CharSequence path = headers.path();
-
-      String path2 = null;
-
-      if (path != null && path.length() > 0 && path.charAt(0) == '/') {
-
-        try {
-
-          path2 = URLDecoder.decode(path.toString(), "UTF-8");
-
-        } catch (Exception _) {
-
-        }
-
-      }
-
-      if (path2 != null) {
-
-        controlAccess(ctx, msg, path2);
-
-      } else {
-
-        errorHandler.handleError(ctx, msg, 400);
-
-      }
-
-    }
 
   }
 
