@@ -45,6 +45,8 @@ public class MyPermissionChecker extends PermissionChecker {
 
       if (path2 != null) {
 
+        checkPermission(ctx, msg, path2);
+
       } else {
 
         errorHandler.handleError(ctx, msg, 400);
@@ -52,6 +54,11 @@ public class MyPermissionChecker extends PermissionChecker {
       }
 
     }
+
+  }
+
+  @Override
+  public void checkPermission(ChannelHandlerContext ctx, Object msg, String path) {
 
   }
 
