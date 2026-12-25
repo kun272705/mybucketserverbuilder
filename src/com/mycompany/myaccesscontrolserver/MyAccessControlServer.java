@@ -1,4 +1,4 @@
-package com.mycompany.myaccesscontroller;
+package com.mycompany.myaccesscontrolserver;
 
 import java.nio.file.Path;
 
@@ -18,16 +18,16 @@ import io.netty.channel.socket.SocketChannel;
 import io.netty.handler.codec.http2.Http2FrameCodec;
 import io.netty.handler.codec.http2.Http2FrameCodecBuilder;
 
-public class MyAccessController {
+public class MyAccessControlServer {
 
   public static void main(String[] args) {
 
-    Logger logger = LoggerFactory.getLogger(MyAccessController.class);
+    Logger logger = LoggerFactory.getLogger(MyAccessControlServer.class);
 
     String inetAddr = args[0];
     int inetPort = Integer.parseInt(args[1]);
 
-    PermissionChecker permissionChecker = new MyPermissionChecker();
+    AccessController accessController = new MyAccessController();
 
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
 
@@ -38,7 +38,7 @@ public class MyAccessController {
 
         ChannelPipeline channelPipeline = socketChannel.pipeline();
         channelPipeline.addLast("http2FrameCodec", http2FrameCodec);
-        channelPipeline.addLast("permissionChecker", permissionChecker);
+        channelPipeline.addLast("accessController", accessController);
 
       }
 

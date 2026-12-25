@@ -1,4 +1,4 @@
-package com.mycompany.myaccesscontroller;
+package com.mycompany.myaccesscontrolserver;
 
 import java.net.URLDecoder;
 
@@ -12,7 +12,7 @@ import com.mycompany.myerrorhandler.ErrorHandler;
 import com.mycompany.myerrorhandler.MyErrorHandler;
 
 @Sharable
-public class MyPermissionChecker extends PermissionChecker {
+public class MyAccessController extends AccessController {
 
   private ErrorHandler errorHandler = new MyErrorHandler();
 
@@ -45,7 +45,7 @@ public class MyPermissionChecker extends PermissionChecker {
 
       if (path2 != null) {
 
-        checkPermission(ctx, msg, path2);
+        controlAccess(ctx, msg, path2);
 
       } else {
 
@@ -58,7 +58,7 @@ public class MyPermissionChecker extends PermissionChecker {
   }
 
   @Override
-  public void checkPermission(ChannelHandlerContext ctx, Object msg, String path) {
+  public void controlAccess(ChannelHandlerContext ctx, Object msg, String path) {
 
   }
 
