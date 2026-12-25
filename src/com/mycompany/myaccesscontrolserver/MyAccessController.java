@@ -57,10 +57,5 @@ public class MyAccessController extends AccessController {
 
   }
 
-  @Override
-  public void controlAccess(ChannelHandlerContext ctx, Object msg, String path) {
-
-  }
-
 }
 
