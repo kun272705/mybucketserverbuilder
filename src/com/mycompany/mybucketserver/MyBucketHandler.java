@@ -1,4 +1,4 @@
-package com.mycompany.mywebaccesscontrolserver;
+package com.mycompany.mybucketserver;
 
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelHandler.Sharable;
@@ -7,7 +7,7 @@ import io.netty.handler.codec.http2.Http2FrameStream;
 import io.netty.handler.codec.http2.Http2Headers;
 
 @Sharable
-public class MyWebAccessController extends WebAccessController {
+public class MyBucketHandler extends BucketHandler {
 
   @Override
   public void channelRead(ChannelHandlerContext ctx, Object msg) {

@@ -1,4 +1,4 @@
-package com.mycompany.mywebaccesscontrolserver;
+package com.mycompany.mybucketserver;
 
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;

@@ -1,4 +1,4 @@
-package com.mycompany.mywebaccesscontrolserver;
+package com.mycompany.mybucketserver;
 
 import java.nio.file.Path;
 
@@ -18,16 +18,16 @@ import io.netty.channel.socket.SocketChannel;
 import io.netty.handler.codec.http2.Http2FrameCodec;
 import io.netty.handler.codec.http2.Http2FrameCodecBuilder;
 
-public class MyWebAccessControlServer {
+public class MyBucketServer {
 
   public static void main(String[] args) {
 
-    Logger logger = LoggerFactory.getLogger(MyWebAccessControlServer.class);
+    Logger logger = LoggerFactory.getLogger(MyBucketServer.class);
 
     String inetAddr = args[0];
     int inetPort = Integer.parseInt(args[1]);
 
-    WebAccessController webAccessController = new MyWebAccessController();
+    BucketHandler bucketHandler = new MyBucketHandler();
 
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
 
@@ -38,7 +38,7 @@ public class MyWebAccessControlServer {
 
         ChannelPipeline channelPipeline = socketChannel.pipeline();
         channelPipeline.addLast("http2FrameCodec", http2FrameCodec);
-        channelPipeline.addLast("webAccessController", webAccessController);
+        channelPipeline.addLast("bucketHandler", bucketHandler);
 
       }
 

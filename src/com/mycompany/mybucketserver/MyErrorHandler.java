@@ -1,4 +1,4 @@
-package com.mycompany.mywebaccesscontrolserver;
+package com.mycompany.mybucketserver;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

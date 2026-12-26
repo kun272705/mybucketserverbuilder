@@ -16,7 +16,7 @@ mkdir -p dst/cfg/
 
 cp "src/logback.${MODE}.xml" dst/cfg/logback.xml
 
-name=mywebaccesscontrolserver
+name=mybucketserver
 
 printf "Building src/com/mycompany/${name}/\n"
 
