@@ -27,7 +27,7 @@ public class MyBucketServer {
     String inetAddr = args[0];
     int inetPort = Integer.parseInt(args[1]);
 
-    BucketHandler bucketHandler = new MyBucketHandler();
+    ChannelHandler channelHandler = new MyChannelHandler();
 
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
 
@@ -38,7 +38,7 @@ public class MyBucketServer {
 
         ChannelPipeline channelPipeline = socketChannel.pipeline();
         channelPipeline.addLast("http2FrameCodec", http2FrameCodec);
-        channelPipeline.addLast("bucketHandler", bucketHandler);
+        channelPipeline.addLast("channelHandler", channelHandler);
 
       }
 
