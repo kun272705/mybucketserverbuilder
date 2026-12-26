@@ -9,6 +9,8 @@ import io.netty.handler.codec.http2.Http2Headers;
 @Sharable
 public class MyFileManager extends FileManager {
 
+  private AccessController accessController = new MyAccessController();
+
   @Override
   public void channelRead(ChannelHandlerContext ctx, Object msg) {
 
