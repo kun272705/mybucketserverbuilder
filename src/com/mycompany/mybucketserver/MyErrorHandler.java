@@ -6,11 +6,14 @@ import org.slf4j.LoggerFactory;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelHandler.Sharable;
+import io.netty.handler.codec.http.HttpResponseStatus;
 import io.netty.handler.codec.http2.Http2FrameStream;
 import io.netty.handler.codec.http2.Http2Headers;
 import io.netty.handler.codec.http2.Http2HeadersFrame;
+import io.netty.handler.codec.http2.Http2DataFrame;
 import io.netty.handler.codec.http2.DefaultHttp2Headers;
 import io.netty.handler.codec.http2.DefaultHttp2HeadersFrame;
+import io.netty.handler.codec.http2.DefaultHttp2DataFrame;
 
 @Sharable
 public class MyErrorHandler extends ErrorHandler {
@@ -26,12 +29,33 @@ public class MyErrorHandler extends ErrorHandler {
 
     Http2Headers headers = headersFrame.headers();
 
+    String content = HttpResponseStatus.valueOf(status).toString() + "\n";
+
+    byte[] bytes = {};
+
+    try {
+
+      bytes = content.getBytes("UTF-8");
+
+    } catch (Exception _) {
+
+    }
+
+    String contentType = "text/plain";
+
+    int contentLength = bytes.length;
+
     Http2Headers headers2 = new DefaultHttp2Headers();
     headers2.status(String.valueOf(status));
+    headers2.set("content-type", contentType);
+    headers2.set("content-length", String.valueOf(contentLength));
 
-    Http2HeadersFrame headersFrame2 = new DefaultHttp2HeadersFrame(headers2, true);
+    Http2HeadersFrame headersFrame2 = new DefaultHttp2HeadersFrame(headers2);
 
-    ctx.writeAndFlush(headersFrame2.stream(stream));
+    Http2DataFrame dataFrame2 = new DefaultHttp2DataFrame(Unpooled.copiedBuffer(bytes), true);
+
+    ctx.write(headersFrame2.stream(stream));
+    ctx.writeAndFlush(dataFrame2.stream(stream));
 
     logger.info("{} {} {} {}", headers.get("x-forwarded-for"), headers.method(), headers.path(), status);
 
