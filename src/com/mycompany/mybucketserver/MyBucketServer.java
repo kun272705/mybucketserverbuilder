@@ -7,7 +7,6 @@ import org.slf4j.LoggerFactory;
 
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.ChannelFuture;
-import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelPipeline;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.epoll.EpollIoHandler;
@@ -17,6 +16,7 @@ import io.netty.channel.MultiThreadIoEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.handler.codec.http2.Http2FrameCodec;
 import io.netty.handler.codec.http2.Http2FrameCodecBuilder;
+import io.netty.handler.codec.http2.Http2MultiplexHandler;
 
 public class MyBucketServer {
 
@@ -27,7 +27,7 @@ public class MyBucketServer {
     String inetAddr = args[0];
     int inetPort = Integer.parseInt(args[1]);
 
-    ChannelHandler fileManager = new MyFileManager();
+    FileManager fileManager = new MyFileManager();
 
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
 
@@ -36,9 +36,11 @@ public class MyBucketServer {
 
         Http2FrameCodec http2FrameCodec = Http2FrameCodecBuilder.forServer().build();
 
+        Http2MultiplexHandler fileManager2 = new Http2MultiplexHandler(fileManager);
+
         ChannelPipeline channelPipeline = socketChannel.pipeline();
         channelPipeline.addLast("http2FrameCodec", http2FrameCodec);
-        channelPipeline.addLast("fileManager", fileManager);
+        channelPipeline.addLast("fileManager", fileManager2);
 
       }
 
