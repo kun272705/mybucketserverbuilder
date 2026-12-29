@@ -51,13 +51,15 @@ public class MyBucketServer {
       @Override
       public void run() {
 
-        if (!eventLoopGroup.isShuttingDown()) {
+        if (eventLoopGroup.isShuttingDown()) {
 
-          eventLoopGroup.shutdownGracefully();
-
-          logger.info("Gracefully shutting down the server");
+          return;
 
         }
+
+        eventLoopGroup.shutdownGracefully();
+
+        logger.info("Gracefully shutting down the server");
 
       }
 
@@ -67,7 +69,8 @@ public class MyBucketServer {
 
     ServerBootstrap serverBootstrap = new ServerBootstrap();
     serverBootstrap.childHandler(channelInitializer);
-    serverBootstrap.group(eventLoopGroup).channel(EpollServerSocketChannel.class);
+    serverBootstrap.group(eventLoopGroup);
+    serverBootstrap.channel(EpollServerSocketChannel.class);
 
     try {
 
