@@ -1,5 +1,6 @@
 package com.mycompany.mybucketserver;
 
+import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelHandler.Sharable;
 import io.netty.channel.ChannelInboundHandlerAdapter;
@@ -12,6 +13,8 @@ import io.netty.util.AsciiString;
 
 @Sharable
 public class MyAccessController extends ChannelInboundHandlerAdapter {
+
+  private ChannelHandler fileManager = new MyFileManager();
 
   @Override
   public void channelRead(ChannelHandlerContext ctx, Object msg) {

@@ -17,11 +17,11 @@ import io.netty.handler.codec.http2.Http2FrameCodec;
 import io.netty.handler.codec.http2.Http2FrameCodecBuilder;
 import io.netty.handler.codec.http2.Http2MultiplexHandler;
 
-public class MyBucketServer {
+public class MyHttpServer {
 
   public static void main(String[] args) {
 
-    Logger logger = LoggerFactory.getLogger(MyBucketServer.class);
+    Logger logger = LoggerFactory.getLogger(MyHttpServer.class);
 
     String inetAddr = args[0];
     int inetPort = Integer.parseInt(args[1]);
