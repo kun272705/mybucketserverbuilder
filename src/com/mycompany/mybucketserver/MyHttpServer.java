@@ -25,14 +25,14 @@ public class MyHttpServer {
 
     Logger logger = LoggerFactory.getLogger(MyHttpServer.class);
 
-    Path priDir = Path.of(args[0]);
+    Path datDir = Path.of(args[0]);
 
     String inetAddr = args[1];
     int inetPort = Integer.parseInt(args[2]);
 
     MyPermissionVerifier permissionVerifier = new MyPermissionVerifier();
 
-    ChannelHandler fileManager = new MyFileManager(priDir);
+    ChannelHandler fileManager = new MyFileManager(datDir);
 
     ChannelHandler accessController = new MyAccessController(permissionVerifier, fileManager);
 
