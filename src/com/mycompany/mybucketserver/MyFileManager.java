@@ -1,5 +1,7 @@
 package com.mycompany.mybucketserver;
 
+import java.nio.file.Path;
+
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelHandler.Sharable;
 import io.netty.channel.ChannelInboundHandlerAdapter;
@@ -12,6 +14,14 @@ import io.netty.util.AsciiString;
 
 @Sharable
 public class MyFileManager extends ChannelInboundHandlerAdapter {
+
+  private Path pubDir;
+
+  public MyFileManager(Path pubDir) {
+
+    this.pubDir = pubDir;
+
+  }
 
   @Override
   public void channelRead(ChannelHandlerContext ctx, Object msg) {

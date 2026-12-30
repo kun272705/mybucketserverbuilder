@@ -1,5 +1,7 @@
 package com.mycompany.mybucketserver;
 
+import java.nio.file.Path;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,12 +25,14 @@ public class MyHttpServer {
 
     Logger logger = LoggerFactory.getLogger(MyHttpServer.class);
 
-    String inetAddr = args[0];
-    int inetPort = Integer.parseInt(args[1]);
+    Path pubDir = Path.of(args[0]);
+
+    String inetAddr = args[1];
+    int inetPort = Integer.parseInt(args[2]);
 
     MyPermissionVerifier permissionVerifier = new MyPermissionVerifier();
 
-    ChannelHandler fileManager = new MyFileManager();
+    ChannelHandler fileManager = new MyFileManager(pubDir);
 
     ChannelHandler accessController = new MyAccessController(permissionVerifier, fileManager);
 
