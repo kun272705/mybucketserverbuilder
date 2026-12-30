@@ -26,7 +26,11 @@ public class MyHttpServer {
     String inetAddr = args[0];
     int inetPort = Integer.parseInt(args[1]);
 
-    ChannelHandler accessController = new MyAccessController();
+    MyPermissionVerifier permissionVerifier = new MyPermissionVerifier();
+
+    ChannelHandler fileManager = new MyFileManager();
+
+    ChannelHandler accessController = new MyAccessController(permissionVerifier, fileManager);
 
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
 

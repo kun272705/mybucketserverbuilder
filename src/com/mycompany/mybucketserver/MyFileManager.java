@@ -23,12 +23,16 @@ public class MyFileManager extends ChannelInboundHandlerAdapter {
   @Override
   public void channelReadComplete(ChannelHandlerContext ctx) {
 
+    ctx.flush();
+
     ctx.fireChannelReadComplete();
 
   }
 
   @Override
   public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
+
+    ctx.close();
 
     ctx.fireExceptionCaught(cause);
 
