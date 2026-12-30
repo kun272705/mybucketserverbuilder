@@ -86,7 +86,7 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
       for (Cookie tmp : cookie3) {
 
-        if ("SESSION_ID" == tmp.name()) {
+        if ("SESSION_ID" == tmp.name().toUpperCase()) {
 
           sessionId = tmp.value();
 
