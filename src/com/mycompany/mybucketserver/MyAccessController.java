@@ -77,7 +77,7 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
     }
 
-    String sessionId = "";
+    String sessionId = null;
 
     if (cookie != null && cookie.length() > 0) {
 
