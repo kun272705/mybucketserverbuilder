@@ -15,11 +15,11 @@ import io.netty.util.AsciiString;
 @Sharable
 public class MyFileManager extends ChannelInboundHandlerAdapter {
 
-  private Path pubDir;
+  private Path datDir;
 
-  public MyFileManager(Path pubDir) {
+  public MyFileManager(Path datDir) {
 
-    this.pubDir = pubDir;
+    this.datDir = datDir;
 
   }
 
