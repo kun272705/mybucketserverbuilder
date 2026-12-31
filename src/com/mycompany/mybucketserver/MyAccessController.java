@@ -49,34 +49,6 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
     CharSequence cookie = requestHeaders.get(HttpHeaderNames.COOKIE);
 
-    CharSequence method = requestHeaders.method();
-
-    CharSequence path = requestHeaders.path();
-
-    if (method == null || method.length() == 0) {
-
-      handleHttpError(ctx, 400);
-
-      return;
-
-    }
-
-    if (path == null || path.length() == 0) {
-
-      handleHttpError(ctx, 400);
-
-      return;
-
-    }
-
-    if (path.charAt(0) != '/') {
-
-      handleHttpError(ctx, 403);
-
-      return;
-
-    }
-
     String sessionId = null;
 
     if (cookie != null && cookie.length() > 0) {
@@ -98,7 +70,35 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
     }
 
+    CharSequence method = requestHeaders.method();
+
+    if (method == null || method.length() == 0) {
+
+      handleHttpError(ctx, 400);
+
+      return;
+
+    }
+
     String method2 = method.toString();
+
+    CharSequence path = requestHeaders.path();
+
+    if (path == null || path.length() == 0) {
+
+      handleHttpError(ctx, 400);
+
+      return;
+
+    }
+
+    if (path.charAt(0) != '/') {
+
+      handleHttpError(ctx, 403);
+
+      return;
+
+    }
 
     String path2 = path.toString();
     String path3 = QueryStringDecoder.decodeComponent(path2);
