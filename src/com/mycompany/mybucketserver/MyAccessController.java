@@ -26,13 +26,9 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
   private Logger logger = LoggerFactory.getLogger(MyAccessController.class);
 
-  private MyPermissionVerifier permissionVerifier;
-
   private ChannelHandler fileManager;
 
-  public MyAccessController(MyPermissionVerifier permissionVerifier, ChannelHandler fileManager) {
-
-    this.permissionVerifier = permissionVerifier;
+  public MyAccessController(ChannelHandler fileManager) {
 
     this.fileManager = fileManager;
 
@@ -119,17 +115,7 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
     List<String> fileGroups = parameters.get("file_group");
 
-    boolean isPermitted = permissionVerifier.verify(sessionId, method2, path4, fileName, fileGroups);
-
-    if (! isPermitted) {
-
-      handleHttpError(ctx, 403);
-
-      return;
-
-    }
-
-    ctx.pipeline().addLast(fileManager);
+    // ctx.pipeline().addLast(fileManager);
 
     ctx.fireChannelRead(msg);
 
