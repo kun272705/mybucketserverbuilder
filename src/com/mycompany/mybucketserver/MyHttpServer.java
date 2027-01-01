@@ -30,9 +30,7 @@ public class MyHttpServer {
     String inetAddr = args[1];
     int inetPort = Integer.parseInt(args[2]);
 
-    ChannelHandler fileManager = new MyFileManager(dataRoot);
-
-    ChannelHandler accessController = new MyAccessController(fileManager);
+    ChannelHandler accessController = new MyAccessController(dataRoot);
 
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
 

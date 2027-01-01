@@ -1,5 +1,6 @@
 package com.mycompany.mybucketserver;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
@@ -26,11 +27,11 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
   private Logger logger = LoggerFactory.getLogger(MyAccessController.class);
 
-  private ChannelHandler fileManager;
+  private Path dataRoot;
 
-  public MyAccessController(ChannelHandler fileManager) {
+  public MyAccessController(Path dataRoot) {
 
-    this.fileManager = fileManager;
+    this.dataRoot = dataRoot;
 
   }
 
@@ -114,8 +115,6 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
     String fileName = (fileNames != null && fileNames.size() > 0) ? fileNames.get(0) : null;
 
     List<String> fileGroups = parameters.get("file_group");
-
-    // ctx.pipeline().addLast(fileManager);
 
     ctx.fireChannelRead(msg);
 
