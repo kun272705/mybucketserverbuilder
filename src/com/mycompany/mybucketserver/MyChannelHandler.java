@@ -23,13 +23,13 @@ import io.netty.handler.codec.http2.DefaultHttp2HeadersFrame;
 import io.netty.util.AsciiString;
 
 @Sharable
-public class MyAccessController extends ChannelInboundHandlerAdapter {
+public class MyChannelHandler extends ChannelInboundHandlerAdapter {
 
-  private Logger logger = LoggerFactory.getLogger(MyAccessController.class);
+  private Logger logger = LoggerFactory.getLogger(MyChannelHandler.class);
 
   private Path dataRoot;
 
-  public MyAccessController(Path dataRoot) {
+  public MyChannelHandler(Path dataRoot) {
 
     this.dataRoot = dataRoot;
 

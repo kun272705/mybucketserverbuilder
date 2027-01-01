@@ -30,7 +30,7 @@ public class MyHttpServer {
     String inetAddr = args[1];
     int inetPort = Integer.parseInt(args[2]);
 
-    ChannelHandler accessController = new MyAccessController(dataRoot);
+    ChannelHandler channelHandler = new MyChannelHandler(dataRoot);
 
     ChannelInitializer<SocketChannel> channelInitializer = new ChannelInitializer<SocketChannel>() {
 
@@ -39,11 +39,11 @@ public class MyHttpServer {
 
         Http2FrameCodec http2FrameCodec = Http2FrameCodecBuilder.forServer().build();
 
-        Http2MultiplexHandler accessController2 = new Http2MultiplexHandler(accessController);
+        Http2MultiplexHandler channelHandler2 = new Http2MultiplexHandler(channelHandler);
 
         ChannelPipeline channelPipeline = socketChannel.pipeline();
         channelPipeline.addLast(http2FrameCodec);
-        channelPipeline.addLast(accessController2);
+        channelPipeline.addLast(channelHandler2);
 
       }
 
