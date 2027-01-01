@@ -49,7 +49,7 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
     CharSequence cookie = requestHeaders.get(HttpHeaderNames.COOKIE);
 
-    String sessionId = null;
+    String session = null;
 
     if (cookie != null && cookie.length() > 0) {
 
@@ -58,9 +58,9 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
       for (Cookie tmp : cookie3) {
 
-        if ("SESSION_ID" == tmp.name()) {
+        if ("session" == tmp.name()) {
 
-          sessionId = tmp.value();
+          session = tmp.value();
 
           break;
 
@@ -103,7 +103,7 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
     String path2 = path.toString();
     String path3 = QueryStringDecoder.decodeComponent(path2);
 
-    boolean isPermitted = permissionVerifier.verify(sessionId, method2, path3);
+    boolean isPermitted = permissionVerifier.verify(session, method2, path3);
 
     if (! isPermitted) {
 
