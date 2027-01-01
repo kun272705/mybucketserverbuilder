@@ -2,7 +2,6 @@ package com.mycompany.mybucketserver;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,7 +60,7 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
     if (cookie != null && cookie.length() > 0) {
 
       String cookie2 = cookie.toString();
-      Set<Cookie> cookie3 = ServerCookieDecoder.STRICT.decode(cookie2);
+      List<Cookie> cookie3 = ServerCookieDecoder.STRICT.decodeAll(cookie2);
 
       for (Cookie tmp : cookie3) {
 
