@@ -1,6 +1,11 @@
 package com.mycompany.mybucketserver;
 
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
@@ -19,6 +24,8 @@ import io.netty.util.AsciiString;
 
 @Sharable
 public class MyAccessController extends ChannelInboundHandlerAdapter {
+
+  private Logger logger = LoggerFactory.getLogger(MyAccessController.class);
 
   private MyPermissionVerifier permissionVerifier;
 
@@ -58,7 +65,7 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
       for (Cookie tmp : cookie3) {
 
-        if ("session" == tmp.name()) {
+        if (tmp.name().equals("session")) {
 
           session = tmp.value();
 
@@ -101,9 +108,19 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
     }
 
     String path2 = path.toString();
-    String path3 = QueryStringDecoder.decodeComponent(path2);
+    QueryStringDecoder path3 = new QueryStringDecoder(path2);
 
-    boolean isPermitted = permissionVerifier.verify(session, method2, path3);
+    String path4 = path3.path();
+
+    Map<String, List<String>> parameters = path3.parameters();
+
+    List<String> fileNames = parameters.get("file_name");
+
+    String fileName = (fileNames != null && fileNames.size() > 0) ? fileNames.get(0) : null;
+
+    List<String> fileGroups = parameters.get("file_group");
+
+    boolean isPermitted = permissionVerifier.verify(session, method2, path4, fileName, fileGroups);
 
     if (! isPermitted) {
 
