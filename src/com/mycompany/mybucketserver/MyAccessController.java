@@ -55,7 +55,7 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
     CharSequence cookie = requestHeaders.get(HttpHeaderNames.COOKIE);
 
-    String session = null;
+    String sessionId = null;
 
     if (cookie != null && cookie.length() > 0) {
 
@@ -64,9 +64,9 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
       for (Cookie tmp : cookie3) {
 
-        if (tmp.name().equals("session")) {
+        if (tmp.name().equals("session_id")) {
 
-          session = tmp.value();
+          sessionId = tmp.value();
 
           break;
 
@@ -119,7 +119,7 @@ public class MyAccessController extends ChannelInboundHandlerAdapter {
 
     List<String> fileGroups = parameters.get("file_group");
 
-    boolean isPermitted = permissionVerifier.verify(session, method2, path4, fileName, fileGroups);
+    boolean isPermitted = permissionVerifier.verify(sessionId, method2, path4, fileName, fileGroups);
 
     if (! isPermitted) {
 

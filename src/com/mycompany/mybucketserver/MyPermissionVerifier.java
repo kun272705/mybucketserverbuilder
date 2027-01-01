@@ -13,7 +13,7 @@ public class MyPermissionVerifier {
 
   }
 
-  public boolean verify(String session, String method, String path, String fileName, List<String> fileGroups) {
+  public boolean verify(String sessionId, String method, String path, String fileName, List<String> fileGroups) {
 
     return false;
 
