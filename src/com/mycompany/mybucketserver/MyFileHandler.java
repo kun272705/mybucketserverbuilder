@@ -14,6 +14,7 @@ import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.handler.codec.http.cookie.Cookie;
 import io.netty.handler.codec.http.cookie.ServerCookieDecoder;
 import io.netty.handler.codec.http.HttpHeaderNames;
+import io.netty.handler.codec.http.HttpMethod;
 import io.netty.handler.codec.http.HttpResponseStatus;
 import io.netty.handler.codec.http.QueryStringDecoder;
 import io.netty.handler.codec.http2.Http2Headers;
@@ -83,6 +84,19 @@ public class MyFileHandler extends ChannelInboundHandlerAdapter {
 
     }
 
+    if (
+      ! AsciiString.contentEquals(method, HttpMethod.POST.asciiName()) &&
+      ! AsciiString.contentEquals(method, HttpMethod.GET.asciiName()) &&
+      ! AsciiString.contentEquals(method, HttpMethod.PATCH.asciiName()) &&
+      ! AsciiString.contentEquals(method, HttpMethod.DELETE.asciiName())
+    ) {
+
+      handleHttpError(ctx, 501);
+
+      return;
+
+    }
+
     String method2 = method.toString();
 
     CharSequence path = requestHeaders.path();
@@ -104,7 +118,7 @@ public class MyFileHandler extends ChannelInboundHandlerAdapter {
     }
 
     String path2 = path.toString();
-    QueryStringDecoder path3 = new QueryStringDecoder(path2);
+    QueryStringDecoder path3 = QueryStringDecoder.builder().build(path2);
 
     String path4 = path3.path();
 
