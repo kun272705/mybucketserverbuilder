@@ -85,11 +85,13 @@ public class MyFileHandler extends ChannelInboundHandlerAdapter {
     }
 
     if (
-      ! AsciiString.contentEquals(method, HttpMethod.POST.asciiName()) &&
-      ! AsciiString.contentEquals(method, HttpMethod.GET.asciiName()) &&
-      ! AsciiString.contentEquals(method, HttpMethod.PATCH.asciiName()) &&
-      ! AsciiString.contentEquals(method, HttpMethod.DELETE.asciiName())
+      AsciiString.contentEquals(method, HttpMethod.POST.asciiName()) ||
+      AsciiString.contentEquals(method, HttpMethod.GET.asciiName()) ||
+      AsciiString.contentEquals(method, HttpMethod.PATCH.asciiName()) ||
+      AsciiString.contentEquals(method, HttpMethod.DELETE.asciiName())
     ) {
+
+    } else {
 
       handleHttpError(ctx, 501);
 
