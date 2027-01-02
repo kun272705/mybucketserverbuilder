@@ -86,6 +86,7 @@ public class MyFileHandler extends ChannelInboundHandlerAdapter {
 
     if (
       AsciiString.contentEquals(method, HttpMethod.POST.asciiName()) ||
+      AsciiString.contentEquals(method, HttpMethod.HEAD.asciiName()) ||
       AsciiString.contentEquals(method, HttpMethod.GET.asciiName()) ||
       AsciiString.contentEquals(method, HttpMethod.PATCH.asciiName()) ||
       AsciiString.contentEquals(method, HttpMethod.DELETE.asciiName())
@@ -131,6 +132,8 @@ public class MyFileHandler extends ChannelInboundHandlerAdapter {
     String fileName = (fileNames != null && fileNames.size() > 0) ? fileNames.get(0) : null;
 
     List<String> fileGroups = parameters.get("file_group");
+
+    //
 
     ctx.fireChannelRead(msg);
 
